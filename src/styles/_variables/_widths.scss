@@ -1,0 +1,17 @@
+$width: (
+    lg: (
+        max: null,
+        min: 1201px,
+        device: "desktop"
+    ),
+    md: (
+        max: 1200px,
+        min: 769px,
+        device: "pad"
+    ),
+    sm: (
+        max: 768px,
+        min: null,
+        device: "mobile"
+    )
+);

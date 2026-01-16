@@ -1,0 +1,95 @@
+@use './_components/icons';
+@use './_mixins/wrapper'as wrapper;
+
+// header
+.l-header {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-green, #009F41);
+    background: var(--bg-white, #FFF);
+    box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.05);
+
+    &__wrapper {
+        @include wrapper.wrapper();
+    }
+
+    &__title {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    &__logo {
+        width: 150px;
+        height: 35px;
+    }
+
+    &__text {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-note, #5F5F5F);
+        font-size: 18px;
+        font-weight: bold;
+
+        &::before,
+        &::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: url(../assets/others/dot.svg) no-repeat center/contain;
+        }
+    }
+}
+
+// main layout
+.l-main {
+    @include wrapper.wrapper();
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    min-height: calc(100vh - 60px);
+}
+
+.c-sideMenu {
+    display: flex;
+    width: 240px;
+    padding: 32px 12px;
+    flex-direction: column;
+    gap: 40px;
+    height: 100%;
+    border-radius: var(--card-normal-radius, 8px);
+    background: url(../assets/others/sidemenu-bg.svg) no-repeat left calc(50% - 10px) bottom -300px / 760px 568px, #28834D;
+    box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.07);
+    color: #fff;
+    font-weight: bold;
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1;
+        padding: 12px;
+        color: unset;
+        font-style: unset;
+        text-decoration: none;
+        cursor: pointer;
+
+        &.is-active {
+            border-radius: 8px;
+            background: #236F42;
+        }
+    }
+
+    &__icon {
+        @include icons.icons();
+    }
+}
